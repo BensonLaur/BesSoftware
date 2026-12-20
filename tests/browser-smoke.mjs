@@ -38,6 +38,7 @@ try {
   await page.locator('[data-map-switch]:enabled').waitFor();
   assert.match(await page.title(), /Bes 软件/);
   assert.equal(await page.locator('.bes-work').count(), 6);
+  assert.equal(await page.locator('.bes-fuel h3 small').textContent(), 'Bes油价查询');
   assert.equal(await page.locator('.bes-tools .bes-work-foot a').getAttribute('href'), 'https://bensonlaur.github.io/BesTools/');
   assert.equal(await page.locator('.bes-tool-launch').getAttribute('href'), 'https://bensonlaur.github.io/BesTools/tools/password/');
   assert.equal(await page.locator('.bes-ledger a').count(), 0);
